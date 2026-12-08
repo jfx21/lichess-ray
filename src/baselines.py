@@ -7,6 +7,11 @@ import pyarrow.parquet as pq
 from src.aggregators import merge_aggregates
 from src.parser import parse_pgn_text_heavy, parse_pgn_text_light
 
+def resolve_shard_path(manifest_path: Path, raw_path: str) -> str:
+    candidate = Path(raw_path)
+    if candidate.exists():
+        return str(candidate)
+    return str(manifest_path.parent / candidate.name)
 
 def _process_shard(args: tuple[str, str, str, str, bool]) -> tuple[str, dict, str]:
     shard_id, shard_path, parquet_dir, mode, write_parquet = args
@@ -50,7 +55,7 @@ def run_single_process(
     final_agg: dict[str, dict] = {}
     for shard in shards:
         _, partial, _ = _process_shard(
-            (shard["shard_id"], shard["path"], str(parquet_dir), mode, write_parquet)
+            (shard["shard_id"], resolve_shard_path(manifest_path, shard["path"]), str(parquet_dir), mode, write_parquet)
         )
         merge_aggregates(final_agg, partial)
     elapsed = time.perf_counter() - t0
@@ -78,7 +83,7 @@ def run_multiprocessing(
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     shards = manifest["shards"]
     tasks = [
-        (shard["shard_id"], shard["path"], str(parquet_dir), mode, write_parquet)
+        (shard["shard_id"], resolve_shard_path(manifest_path, shard["path"]), str(parquet_dir), mode, write_parquet)
         for shard in shards
     ]
 

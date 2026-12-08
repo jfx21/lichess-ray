@@ -12,6 +12,12 @@ import zstandard as zstd
 from src.parser import accumulate_record, empty_aggregates, finalize_aggregates
 
 
+def resolve_shard_path(manifest_path: Path, raw_path: str) -> str:
+    candidate = Path(raw_path)
+    if candidate.exists():
+        return str(candidate)
+    return str(manifest_path.parent / candidate.name)
+
 @ray.remote(max_retries=3)
 def parse_shard_task(
     shard_id: str,
@@ -75,7 +81,7 @@ def run_ray_pipeline(
     for shard in shards:
         ref = task_fn.remote(
             shard["shard_id"],
-            shard["path"],
+            resolve_shard_path(manifest_path, shard["path"]),
             str(parquet_dir),
             cfg_ref,
         )
