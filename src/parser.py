@@ -23,7 +23,7 @@ def classify_time_control(tc: str) -> str:
     except ValueError:
         return "unknown"
     estimated = base + 40 * inc
-    if estimated < 29:
+    if estimated < 30:
         return "ultrabullet"
     if estimated < 180:
         return "bullet"
@@ -120,7 +120,7 @@ def parse_pgn_text_light(text: str) -> tuple[dict[str, dict], pa.Table]:
         if not headers:
             return
         moves_str = " ".join(movetext_parts)
-        cleaned = re.sub(r"\{[^}]*\}", "", moves_str)
+        cleaned = re.sub(r"\{[^}]*}", "", moves_str)
         plies = len(SAN_TOKEN_RE.findall(cleaned))
         has_mate = "#" in cleaned
         rec = extract_game_record(headers, plies, has_mate)
