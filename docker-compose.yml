@@ -21,7 +21,9 @@ services:
       --block
 
   ray-worker:
-    build: .
+    build:
+      context: .
+      dockerfile: ${DOCKERFILE:-Dockerfile.arm64}
     shm_size: "2gb"
     depends_on:
       - ray-head
