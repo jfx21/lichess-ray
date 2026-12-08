@@ -63,6 +63,7 @@ def execute_once(args: argparse.Namespace, run_dir: Path, save_timeline: bool) -
                 mode=args.mode,
                 agg_strategy=args.agg,
                 max_in_flight=args.max_in_flight,
+                write_parquet=not args.no_parquet,
                 timeline_path=timeline_path,
             )
 
