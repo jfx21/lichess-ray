@@ -12,6 +12,8 @@ from src.parser import (
     ("tc", "expected"),
     [
         ("15+0", "ultrabullet"),
+        ("29+0", "ultrabullet"),
+        ("30+0", "bullet"),
         ("60+0", "bullet"),
         ("120+1", "bullet"),
         ("180+0", "blitz"),
