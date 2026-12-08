@@ -46,3 +46,19 @@ def test_summarize_runs() -> None:
     assert summary["median_sec"] == pytest.approx(12.0)
     assert summary["std_sec"] == pytest.approx(2.0)
     assert summary["max_driver_rss_mb"] == pytest.approx(140.0)
+
+
+def test_summarize_runs_env_and_correctness() -> None:
+    records = [
+        {
+            "experiment": "E1", "label": "x", "env": "docker", "backend": "ray",
+            "workers": 2, "mode": "light", "agg_strategy": "partial",
+            "input_mode": "shards", "total_games": 10, "elapsed_sec": t,
+            "games_per_sec": 1.0, "mb_per_sec": 1.0, "driver_peak_rss_mb": 1.0,
+            "correct": ok,
+        }
+        for t, ok in [(1.0, True), (2.0, False)]
+    ]
+    summary = summarize_runs(records)
+    assert summary["env"] == "docker"
+    assert summary["all_correct"] is False

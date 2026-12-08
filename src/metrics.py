@@ -2,7 +2,7 @@ import csv
 from pathlib import Path
 import statistics
 import threading
-import time
+
 from typing import Any
 import psutil
 
@@ -71,9 +71,10 @@ def summarize_runs(run_records: list[dict[str, Any]]) -> dict[str, Any]:
     rss_values = [r["driver_peak_rss_mb"] for r in run_records]
 
     base = dict(run_records[0])
-    return {
+    summary = {
         "experiment": base["experiment"],
         "label": base["label"],
+        "env": base.get("env", ""),
         "backend": base["backend"],
         "workers": base["workers"],
         "mode": base["mode"],
@@ -88,6 +89,9 @@ def summarize_runs(run_records: list[dict[str, Any]]) -> dict[str, Any]:
         "median_mb_per_sec": round(statistics.median(mb_per_sec), 2),
         "max_driver_rss_mb": round(max(rss_values), 2),
     }
+    if "correct" in base:
+        summary["all_correct"] = all(r["correct"] for r in run_records)
+    return summary
 
 
 def append_csv(csv_path: Path, row: dict[str, Any]) -> None:

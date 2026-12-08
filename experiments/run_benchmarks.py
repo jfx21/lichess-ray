@@ -1,5 +1,7 @@
 import argparse
+import json
 import os
+import time
 from pathlib import Path
 import ray
 
@@ -25,7 +27,14 @@ def init_ray_if_needed(workers: int | None, object_store_mb: int | None) -> bool
     return True
 
 
+def aggregates_match(path_a: Path, path_b: Path) -> bool:
+    a = json.loads(path_a.read_text(encoding="utf-8"))
+    b = json.loads(path_b.read_text(encoding="utf-8"))
+    return a == b
+
+
 def execute_once(args: argparse.Namespace, run_dir: Path, save_timeline: bool) -> dict:
+    start_ts = time.time()
     sampler = ResourceSampler()
     sampler.start()
 
@@ -35,6 +44,7 @@ def execute_once(args: argparse.Namespace, run_dir: Path, save_timeline: bool) -
             output_dir=run_dir,
             mode=args.mode,
             write_parquet=not args.no_parquet,
+            max_shards=args.max_shards,
         )
     elif args.backend == "mp":
         res = run_multiprocessing(
@@ -43,6 +53,7 @@ def execute_once(args: argparse.Namespace, run_dir: Path, save_timeline: bool) -
             workers=args.workers,
             mode=args.mode,
             write_parquet=not args.no_parquet,
+            max_shards=args.max_shards,
         )
     else:
         timeline_path = run_dir / "timeline.json" if save_timeline else None
@@ -65,6 +76,7 @@ def execute_once(args: argparse.Namespace, run_dir: Path, save_timeline: bool) -
                 max_in_flight=args.max_in_flight,
                 write_parquet=not args.no_parquet,
                 timeline_path=timeline_path,
+                max_shards=args.max_shards,
             )
 
     sys_metrics = sampler.stop()
@@ -72,7 +84,8 @@ def execute_once(args: argparse.Namespace, run_dir: Path, save_timeline: bool) -
     total_games = res.get("total_games", 0)
     total_bytes = res.get("total_bytes", 0)
 
-    return {
+    record = {
+        "start_ts": round(start_ts, 3),
         "elapsed_sec": round(elapsed, 4),
         "total_games": total_games,
         "total_bytes": total_bytes,
@@ -80,27 +93,36 @@ def execute_once(args: argparse.Namespace, run_dir: Path, save_timeline: bool) -
         "mb_per_sec": round((total_bytes / (1024 * 1024)) / elapsed, 2) if elapsed > 0 else 0.0,
         **sys_metrics,
     }
+    if args.reference:
+        record["correct"] = aggregates_match(run_dir / "aggregates.json", Path(args.reference))
+    return record
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--experiment", required=True)
     parser.add_argument("--label", default="")
+    parser.add_argument("--env", default=os.environ.get("BENCH_ENV", "native"))
     parser.add_argument("--backend", choices=["single", "mp", "ray"], default="ray")
     parser.add_argument("--input-mode", choices=["shards", "stream"], default="shards")
     parser.add_argument("--manifest", default="")
     parser.add_argument("--zst-input", default="")
     parser.add_argument("--chunk-games", type=int, default=10000)
+    parser.add_argument("--max-shards", type=int, default=None)
     parser.add_argument("--mode", choices=["light", "heavy"], default="light")
     parser.add_argument("--agg", choices=["driver", "partial", "actor", "tree"], default="partial")
     parser.add_argument("--workers", type=int, default=4)
-    parser.add_argument("--max-in-flight", type=int, default=16)
+    parser.add_argument("--max-in-flight", type=int, default=None)
     parser.add_argument("--object-store-mb", type=int, default=None)
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--warmup", type=int, default=1)
     parser.add_argument("--no-parquet", action="store_true")
+    parser.add_argument("--reference", default="")
     parser.add_argument("--output-dir", required=True)
-    return parser.parse_args()
+    args = parser.parse_args()
+    if args.max_in_flight is None:
+        args.max_in_flight = 2 * args.workers
+    return args
 
 
 def main() -> None:
@@ -129,6 +151,7 @@ def main() -> None:
             record = {
                 "experiment": args.experiment,
                 "label": label,
+                "env": args.env,
                 "backend": args.backend,
                 "workers": args.workers,
                 "mode": args.mode,

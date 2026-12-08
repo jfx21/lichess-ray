@@ -43,13 +43,14 @@ def run_single_process(
     output_dir: Path,
     mode: str = "light",
     write_parquet: bool = True,
+    max_shards: int | None = None,
 ) -> dict:
     output_dir.mkdir(parents=True, exist_ok=True)
     parquet_dir = output_dir / "parquet"
     parquet_dir.mkdir(exist_ok=True)
 
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    shards = manifest["shards"]
+    shards = manifest["shards"][:max_shards]
 
     t0 = time.perf_counter()
     final_agg: dict[str, dict] = {}
@@ -75,24 +76,26 @@ def run_multiprocessing(
     workers: int,
     mode: str = "light",
     write_parquet: bool = True,
+    max_shards: int | None = None,
 ) -> dict:
     output_dir.mkdir(parents=True, exist_ok=True)
     parquet_dir = output_dir / "parquet"
     parquet_dir.mkdir(exist_ok=True)
 
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    shards = manifest["shards"]
+    shards = manifest["shards"][:max_shards]
     tasks = [
         (shard["shard_id"], resolve_shard_path(manifest_path, shard["path"]), str(parquet_dir), mode, write_parquet)
         for shard in shards
     ]
 
-    t0 = time.perf_counter()
     final_agg: dict[str, dict] = {}
     with Pool(processes=workers) as pool:
+        pool.map(abs, range(workers))
+        t0 = time.perf_counter()
         for _, partial, _ in pool.imap_unordered(_process_shard, tasks):
             merge_aggregates(final_agg, partial)
-    elapsed = time.perf_counter() - t0
+        elapsed = time.perf_counter() - t0
 
     _save_aggregates(output_dir, final_agg)
     return {
