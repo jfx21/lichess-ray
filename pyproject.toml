@@ -26,6 +26,9 @@ dev = [
     "ruff>=0.6.0",
 ]
 
+[tool.uv]
+package = true
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["src*"]
