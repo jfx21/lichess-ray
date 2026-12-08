@@ -1,0 +1,34 @@
+base_url: "https://database.lichess.org/standard"
+sha256sums_url: "https://database.lichess.org/standard/sha256sums.txt"
+
+datasets:
+  "2013-01":
+    filename: "lichess_db_standard_rated_2013-01.pgn.zst"
+    purpose: "dev_and_correctness"
+  "2015-01":
+    filename: "lichess_db_standard_rated_2015-01.pgn.zst"
+    purpose: "fast_experiments_e4_e6"
+  "2016-01":
+    filename: "lichess_db_standard_rated_2016-01.pgn.zst"
+    purpose: "strong_scaling_main"
+  "2017-01":
+    filename: "lichess_db_standard_rated_2017-01.pgn.zst"
+    purpose: "weak_scaling_and_size"
+  "2018-01":
+    filename: "lichess_db_standard_rated_2018-01.pgn.zst"
+    purpose: "memory_and_spilling"
+  "2018-02":
+    filename: "lichess_db_standard_rated_2018-02.pgn.zst"
+    purpose: "multinode_plgrid"
+  "2018-03":
+    filename: "lichess_db_standard_rated_2018-03.pgn.zst"
+    purpose: "multinode_plgrid"
+  "2018-04":
+    filename: "lichess_db_standard_rated_2018-04.pgn.zst"
+    purpose: "multinode_plgrid"
+  "2018-05":
+    filename: "lichess_db_standard_rated_2018-05.pgn.zst"
+    purpose: "multinode_plgrid"
+  "2018-06":
+    filename: "lichess_db_standard_rated_2018-06.pgn.zst"
+    purpose: "multinode_plgrid"
