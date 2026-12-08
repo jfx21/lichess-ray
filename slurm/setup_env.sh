@@ -1,7 +1,7 @@
 #!/bin/bash -l
 set -euo pipefail
 
-module load GCCcore/12.3.0 Python/3.11.3
+module load python/3.11.3-gcccore-12.3.0
 
 VENV_DIR="${SCRATCH}/venvs/lichess-ray"
 mkdir -p "${SCRATCH}/venvs" "${SCRATCH}/lichess_data" "${SCRATCH}/lichess_outputs"

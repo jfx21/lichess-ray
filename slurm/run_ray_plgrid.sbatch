@@ -1,6 +1,5 @@
 #!/bin/bash -l
 #SBATCH --job-name=lichess-ray
-#SBATCH --account=changeme
 #SBATCH --partition=plgrid
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
@@ -11,7 +10,7 @@
 
 set -euo pipefail
 
-module load GCCcore/12.3.0 Python/3.11.3
+module load python/3.11.3-gcccore-12.3.0
 source "${SCRATCH}/venvs/lichess-ray/bin/activate"
 
 EXPERIMENT="${EXPERIMENT:-E2}"
