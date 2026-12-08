@@ -1,0 +1,5 @@
+2026-12-08 23:28:43,827	INFO worker.py:1812 -- Started a local Ray instance. View the dashboard at [1m[32mhttp://127.0.0.1:8265 [39m[22m
+E1 ray_w12_noparquet run=1 time=9.8697s games/s=483333.0 rss=143.94MB
+E1 ray_w12_noparquet run=2 time=9.8744s games/s=483104.25 rss=144.05MB
+E1 ray_w12_noparquet run=3 time=9.8742s games/s=483111.55 rss=144.67MB
+E1 ray_w12_noparquet median=9.8742s std=0.0027s iqr=0.0047s

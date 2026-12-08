@@ -1,0 +1,4 @@
+E1 mp_w12 run=1 time=10.7146s games/s=445219.85 rss=99.81MB
+E1 mp_w12 run=2 time=11.0691s games/s=430963.54 rss=100.88MB
+E1 mp_w12 run=3 time=10.658s games/s=447582.77 rss=101.12MB
+E1 mp_w12 median=10.7146s std=0.2228s iqr=0.4111s

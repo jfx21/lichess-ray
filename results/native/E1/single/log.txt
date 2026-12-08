@@ -1,0 +1,4 @@
+E1 single run=1 time=110.0955s games/s=43329.28 rss=408.77MB
+E1 single run=2 time=110.7943s games/s=43055.97 rss=336.77MB
+E1 single run=3 time=111.8512s games/s=42649.14 rss=382.69MB
+E1 single median=110.7943s std=0.8839s iqr=1.7557s
