@@ -1,0 +1,4 @@
+E2 mp_p10 run=1 time=11.8577s games/s=402301.0 rss=99.23MB
+E2 mp_p10 run=2 time=11.8645s games/s=402068.82 rss=100.42MB
+E2 mp_p10 run=3 time=11.8514s games/s=402514.43 rss=100.86MB
+E2 mp_p10 median=11.8577s std=0.0066s iqr=0.0131s

@@ -1,0 +1,4 @@
+E2 mp_p12 run=1 time=9.9907s games/s=477477.55 rss=100.48MB
+E2 mp_p12 run=2 time=10.1949s games/s=467918.24 rss=101.19MB
+E2 mp_p12 run=3 time=10.0794s games/s=473278.97 rss=101.2MB
+E2 mp_p12 median=10.0794s std=0.1024s iqr=0.2042s

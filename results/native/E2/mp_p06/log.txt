@@ -1,0 +1,4 @@
+E2 mp_p06 run=1 time=19.6689s games/s=242532.52 rss=99.0MB
+E2 mp_p06 run=2 time=19.4903s games/s=244754.9 rss=99.53MB
+E2 mp_p06 run=3 time=19.724s games/s=241855.7 rss=100.61MB
+E2 mp_p06 median=19.6689s std=0.1222s iqr=0.2337s

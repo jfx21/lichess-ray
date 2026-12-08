@@ -1,0 +1,4 @@
+E2 mp_p08 run=1 time=14.8011s games/s=322296.72 rss=100.27MB
+E2 mp_p08 run=2 time=14.6938s games/s=324650.12 rss=100.03MB
+E2 mp_p08 run=3 time=14.7179s games/s=324118.57 rss=101.19MB
+E2 mp_p08 median=14.7179s std=0.0563s iqr=0.1073s

@@ -1,0 +1,4 @@
+E2 mp_p14 run=1 time=9.5152s games/s=501339.04 rss=99.52MB
+E2 mp_p14 run=2 time=9.5413s games/s=499971.18 rss=101.27MB
+E2 mp_p14 run=3 time=9.6516s games/s=494254.25 rss=101.42MB
+E2 mp_p14 median=9.5413s std=0.0724s iqr=0.1364s
