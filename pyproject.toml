@@ -1,17 +1,38 @@
 [project]
 name = "lichess-ray"
 version = "0.1.0"
-description = "Add your description here"
-readme = "README.md"
-authors = [
-    { name = "jfx21", email = "81051927+jfx21@users.noreply.github.com" }
+description = "Analiza zbioru Lichess Open Database przy użyciu Ray Framework"
+requires-python = ">=3.11"
+dependencies = [
+    "ray[default]==2.40.0",
+    "zstandard>=0.23.0",
+    "python-chess>=1.10.0",
+    "pyarrow>=17.0.0",
+    "pandas>=2.2.0",
+    "psutil>=6.0.0",
+    "pyyaml>=6.0.2",
+    "requests>=2.32.0",
 ]
-requires-python = ">=3.13"
-dependencies = []
 
-[project.scripts]
-lichess-ray = "lichess_ray:main"
+[project.optional-dependencies]
+analysis = [
+    "jupyterlab>=4.2.0",
+    "ipykernel>=6.29.0",
+    "matplotlib>=3.9.0",
+    "numpy>=1.26.0",
+]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.6.0",
+]
 
-[build-system]
-requires = ["uv_build>=0.13.5,<0.14.0"]
-build-backend = "uv_build"
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
