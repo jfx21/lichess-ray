@@ -1,6 +1,7 @@
 import argparse
 import json
 import os
+import shutil
 import time
 from pathlib import Path
 import ray
@@ -80,6 +81,8 @@ def execute_once(args: argparse.Namespace, run_dir: Path, save_timeline: bool) -
             )
 
     sys_metrics = sampler.stop()
+    if not args.keep_parquet:
+        shutil.rmtree(run_dir / "parquet", ignore_errors=True)
     elapsed = res["elapsed_sec"]
     total_games = res.get("total_games", 0)
     total_bytes = res.get("total_bytes", 0)
@@ -117,6 +120,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--warmup", type=int, default=1)
     parser.add_argument("--no-parquet", action="store_true")
+    parser.add_argument("--keep-parquet", action="store_true")
     parser.add_argument("--reference", default="")
     parser.add_argument("--output-dir", required=True)
     args = parser.parse_args()

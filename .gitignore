@@ -225,3 +225,9 @@ __marimo__/
 .idea/
 data/
 logs_local/
+
+# Wyniki pomiarów: do repo trafiają tylko CSV i logi
+results/**/timeline.json
+results/**/aggregates.json
+results/**/parquet/
+results/**/aggregator_checkpoint.pkl*
