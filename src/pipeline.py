@@ -38,6 +38,7 @@ def run_ray_pipeline(
     mode: str = "light",
     agg_strategy: str = "partial",
     max_in_flight: int = 16,
+    write_parquet: bool = True,
     timeline_path: Path | None = None,
 ) -> dict:
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -46,17 +47,33 @@ def run_ray_pipeline(
 
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     shards = manifest["shards"]
-    cfg_ref = ray.put({"mode": mode, "write_parquet": True})
+    cfg_ref = ray.put({"mode": mode, "write_parquet": write_parquet})
 
     t0 = time.perf_counter()
     actor = IdempotentAggregatorActor.remote() if agg_strategy == "actor" else None
     in_flight: list[ray.ObjectRef] = []
     driver_agg: dict[str, dict] = {}
+    raw_driver_agg = empty_aggregates()
     partial_refs: list[ray.ObjectRef] = []
     actor_ack_refs: list[ray.ObjectRef] = []
 
+    def handle_completed(completed_refs: list[ray.ObjectRef]) -> None:
+        for completed in completed_refs:
+            shard_id, payload, _ = ray.get(completed)
+            if agg_strategy == "driver":
+                for rec in payload:
+                    accumulate_record(raw_driver_agg, rec)
+            elif agg_strategy == "partial":
+                merge_aggregates(driver_agg, payload)
+            elif agg_strategy == "actor":
+                actor_ack_refs.append(actor.add_partial.remote(shard_id, payload))
+            elif agg_strategy == "tree":
+                partial_refs.append(ray.put(payload))
+
+    task_fn = parse_shard_raw_task if agg_strategy == "driver" else parse_shard_task
+
     for shard in shards:
-        ref = parse_shard_task.remote(
+        ref = task_fn.remote(
             shard["shard_id"],
             shard["path"],
             str(parquet_dir),
@@ -66,27 +83,15 @@ def run_ray_pipeline(
 
         if len(in_flight) >= max_in_flight:
             done, in_flight = ray.wait(in_flight, num_returns=1)
-            for completed in done:
-                shard_id, partial, _ = ray.get(completed)
-                if agg_strategy == "partial":
-                    merge_aggregates(driver_agg, partial)
-                elif agg_strategy == "actor":
-                    actor_ack_refs.append(actor.add_partial.remote(shard_id, partial))
-                elif agg_strategy == "tree":
-                    partial_refs.append(ray.put(partial))
+            handle_completed(done)
 
     while in_flight:
         done, in_flight = ray.wait(in_flight, num_returns=1)
-        for completed in done:
-            shard_id, partial, _ = ray.get(completed)
-            if agg_strategy == "partial":
-                merge_aggregates(driver_agg, partial)
-            elif agg_strategy == "actor":
-                actor_ack_refs.append(actor.add_partial.remote(shard_id, partial))
-            elif agg_strategy == "tree":
-                partial_refs.append(ray.put(partial))
+        handle_completed(done)
 
-    if agg_strategy == "actor":
+    if agg_strategy == "driver":
+        final_agg = finalize_aggregates(raw_driver_agg)
+    elif agg_strategy == "actor":
         ray.get(actor_ack_refs)
         final_agg = ray.get(actor.get_result.remote())["aggregates"]
     elif agg_strategy == "tree":
@@ -111,7 +116,9 @@ def run_ray_pipeline(
         "elapsed_sec": elapsed,
         "shards_count": len(shards),
         "total_games": sum(s["games"] for s in shards),
+        "total_bytes": sum(s.get("bytes", 0) for s in shards),
     }
+    
 
 @ray.remote(max_retries=3)
 def parse_shard_raw_task(
