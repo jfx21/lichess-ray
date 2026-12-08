@@ -88,3 +88,14 @@ def test_no_parquet_writes_no_files(tmp_path: Path, sample_pgn: str, ray_cluster
     out = tmp_path / "out"
     run_ray_pipeline(manifest_path, out, write_parquet=False, max_in_flight=2)
     assert list(out.rglob("*.parquet")) == []
+
+
+def test_max_shards_limits_input(tmp_path: Path, sample_pgn: str, ray_cluster) -> None:
+    zst_path = tmp_path / "sample.pgn.zst"
+    zst_path.write_bytes(zstd.ZstdCompressor().compress(sample_pgn.encode("utf-8")))
+    manifest_path = shard_pgn_zst(zst_path, tmp_path / "shards", games_per_shard=2)
+
+    ray_res = run_ray_pipeline(manifest_path, tmp_path / "ray", max_shards=2, max_in_flight=2)
+    single_res = run_single_process(manifest_path, tmp_path / "single", max_shards=2)
+    assert ray_res["shards_count"] == single_res["shards_count"] == 2
+    assert ray_res["total_games"] == single_res["total_games"] == 4

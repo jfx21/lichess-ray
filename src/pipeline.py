@@ -89,13 +89,14 @@ def run_ray_pipeline(
     write_parquet: bool = True,
     timeline_path: Path | None = None,
     checkpoint_every: int = 25,
+    max_shards: int | None = None,
 ) -> dict:
     output_dir.mkdir(parents=True, exist_ok=True)
     parquet_dir = output_dir / "parquet"
     parquet_dir.mkdir(exist_ok=True)
 
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    shards = manifest["shards"]
+    shards = manifest["shards"][:max_shards]
     cfg_ref = ray.put(
         {
             "mode": mode,
