@@ -1,0 +1,25 @@
+services:
+  ray-head:
+    shm_size: "512mb"
+    command: >
+      ray start --head
+      --port=6379
+      --dashboard-host=0.0.0.0
+      --dashboard-port=8265
+      --num-cpus=0
+      --object-store-memory=268435456
+      --block
+
+  ray-worker:
+    shm_size: "512mb"
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1536M
+    command: >
+      ray start
+      --address=ray-head:6379
+      --num-cpus=1
+      --object-store-memory=268435456
+      --block
