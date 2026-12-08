@@ -1,0 +1,42 @@
+services:
+  ray-head:
+    build: .
+    container_name: ray-head
+    shm_size: "4gb"
+    ports:
+      - "8265:8265"
+      - "6379:6379"
+      - "10001:10001"
+    volumes:
+      - ./data:/data
+      - ./src:/app/src
+      - ./experiments:/app/experiments
+    command: >
+      ray start --head
+      --port=6379
+      --dashboard-host=0.0.0.0
+      --dashboard-port=8265
+      --num-cpus=0
+      --object-store-memory=2147483648
+      --block
+
+  ray-worker:
+    build: .
+    shm_size: "2gb"
+    depends_on:
+      - ray-head
+    volumes:
+      - ./data:/data
+      - ./src:/app/src
+      - ./experiments:/app/experiments
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 4G
+    command: >
+      ray start
+      --address=ray-head:6379
+      --num-cpus=2
+      --object-store-memory=1073741824
+      --block
