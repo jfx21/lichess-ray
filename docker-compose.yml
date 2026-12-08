@@ -1,6 +1,10 @@
 services:
   ray-head:
-    build: .
+    image: ${RAY_IMAGE:-lichess-ray:arm64}
+    platform: ${RAY_PLATFORM:-linux/arm64}
+    build:
+      context: .
+      dockerfile: ${DOCKERFILE:-Dockerfile.arm64}
     container_name: ray-head
     shm_size: "4gb"
     ports:
@@ -11,6 +15,7 @@ services:
       - ./data:/data
       - ./src:/app/src
       - ./experiments:/app/experiments
+      - ./config:/app/config
     command: >
       ray start --head
       --port=6379
@@ -21,6 +26,8 @@ services:
       --block
 
   ray-worker:
+    image: ${RAY_IMAGE:-lichess-ray:arm64}
+    platform: ${RAY_PLATFORM:-linux/arm64}
     build:
       context: .
       dockerfile: ${DOCKERFILE:-Dockerfile.arm64}
@@ -31,6 +38,7 @@ services:
       - ./data:/data
       - ./src:/app/src
       - ./experiments:/app/experiments
+      - ./config:/app/config
     deploy:
       resources:
         limits:
@@ -42,3 +50,4 @@ services:
       --num-cpus=2
       --object-store-memory=1073741824
       --block
+      
