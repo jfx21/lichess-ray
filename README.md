@@ -20,7 +20,7 @@ lichess-ray/
 │   └── datasets.yaml
 ├── slurm/
 │   ├── setup_env.sh
-│   └── run_ray_plgrid.sbatch
+│   └── run_ray_plgrid.sh
 ├── src/
 │   ├── __init__.py
 │   ├── importer.py
