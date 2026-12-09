@@ -1,0 +1,5 @@
+2026-12-09 01:16:17,742	INFO worker.py:1812 -- Started a local Ray instance. View the dashboard at [1m[32mhttp://127.0.0.1:8265 [39m[22m
+E5 stream_p08 run=1 time=16.05s games/s=297218.21 rss=727.5MB
+E5 stream_p08 run=2 time=15.573s games/s=306323.25 rss=765.78MB
+E5 stream_p08 run=3 time=15.4233s games/s=309295.0 rss=756.72MB
+E5 stream_p08 median=15.573s std=0.3273s iqr=0.6267s
