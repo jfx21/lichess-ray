@@ -1,0 +1,2 @@
+experiment,label,env,backend,workers,mode,agg_strategy,input_mode,runs,total_games,median_sec,std_sec,iqr_sec,median_games_per_sec,median_mb_per_sec,max_driver_rss_mb,all_correct
+E4,ray_g050000,native,ray,12,light,partial,shards,3,1497237,3.9328,0.0284,0.0567,380707.32,364.78,143.7,True
