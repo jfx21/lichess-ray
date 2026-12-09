@@ -1,0 +1,4 @@
+E3 weak_mp_p08 run=1 time=15.6727s games/s=326682.23 rss=100.31MB
+E3 weak_mp_p08 run=2 time=15.4994s games/s=330335.45 rss=100.67MB
+E3 weak_mp_p08 run=3 time=15.6119s games/s=327954.32 rss=100.69MB
+E3 weak_mp_p08 median=15.6119s std=0.0879s iqr=0.1733s

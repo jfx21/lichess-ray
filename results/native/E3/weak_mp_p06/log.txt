@@ -1,0 +1,4 @@
+E3 weak_mp_p06 run=1 time=15.8309s games/s=242564.05 rss=100.12MB
+E3 weak_mp_p06 run=2 time=15.7726s games/s=243460.81 rss=100.84MB
+E3 weak_mp_p06 run=3 time=15.6412s games/s=245505.89 rss=100.91MB
+E3 weak_mp_p06 median=15.7726s std=0.0972s iqr=0.1897s

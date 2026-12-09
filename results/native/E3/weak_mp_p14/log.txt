@@ -1,0 +1,4 @@
+E3 weak_mp_p14 run=1 time=17.4042s games/s=514817.83 rss=100.73MB
+E3 weak_mp_p14 run=2 time=17.3754s games/s=515671.61 rss=101.39MB
+E3 weak_mp_p14 run=3 time=17.5787s games/s=509709.02 rss=101.41MB
+E3 weak_mp_p14 median=17.4042s std=0.11s iqr=0.2033s

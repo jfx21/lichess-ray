@@ -1,0 +1,5 @@
+2026-12-09 00:37:49,353	INFO worker.py:1812 -- Started a local Ray instance. View the dashboard at [1m[32mhttp://127.0.0.1:8265 [39m[22m
+E3 weak_ray_p04 run=1 time=15.5366s games/s=164771.86 rss=140.06MB
+E3 weak_ray_p04 run=2 time=15.5197s games/s=164951.52 rss=140.86MB
+E3 weak_ray_p04 run=3 time=15.5556s games/s=164570.74 rss=141.05MB
+E3 weak_ray_p04 median=15.5366s std=0.018s iqr=0.0359s
