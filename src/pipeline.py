@@ -133,7 +133,6 @@ def run_ray_pipeline(
                 actor_ack_refs.append(actor.add_partial.remote(shard_id, agg_ref))
             elif agg_strategy == "tree":
                 tree_queue.append(agg_ref)
-                submit_tree_reductions(tree_queue)
 
     for shard in shards:
         payload_ref, meta_ref = parse_shard_task.remote(
@@ -158,6 +157,7 @@ def run_ray_pipeline(
         final_agg = finalize_actor(actor, actor_ack_refs, actor_partial_refs)
         ray.kill(actor)
     elif agg_strategy == "tree":
+        submit_tree_reductions(tree_queue)
         final_agg = ray.get(tree_queue[0]) if tree_queue else {}
     else:
         final_agg = driver_agg
