@@ -1,0 +1,4 @@
+experiment,label,env,backend,workers,mode,agg_strategy,input_mode,run_idx,start_ts,elapsed_sec,total_games,total_bytes,games_per_sec,mb_per_sec,driver_peak_rss_mb,driver_avg_cpu_pct,spilled_mb,correct
+E7,heavy_ray_p14,native,ray,14,heavy,partial,shards,1,1797101482.146,75.1276,1200000,1154344669,15972.83,14.65,146.77,1.27,0.0,True
+E7,heavy_ray_p14,native,ray,14,heavy,partial,shards,2,1797101557.341,76.125,1200000,1154344669,15763.55,14.46,146.78,1.0,0.0,True
+E7,heavy_ray_p14,native,ray,14,heavy,partial,shards,3,1797101633.536,75.5861,1200000,1154344669,15875.93,14.56,150.39,1.02,0.0,True

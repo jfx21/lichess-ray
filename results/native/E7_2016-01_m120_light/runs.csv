@@ -1,0 +1,2 @@
+experiment,label,env,backend,workers,mode,agg_strategy,input_mode,run_idx,start_ts,elapsed_sec,total_games,total_bytes,games_per_sec,mb_per_sec,driver_peak_rss_mb,driver_avg_cpu_pct,spilled_mb
+REF,E7_2016-01_m120_light,native,single,1,light,partial,shards,1,1797090576.14,26.7944,1200000,1154344669,44785.53,41.09,344.55,99.15,0.0

@@ -1,0 +1,5 @@
+2026-12-12 16:54:50,894	INFO worker.py:1812 -- Started a local Ray instance. View the dashboard at [1m[32mhttp://127.0.0.1:8265 [39m[22m
+E7 light_ray_p14 run=1 time=2.5598s games/s=468779.88 rss=147.81MB
+E7 light_ray_p14 run=2 time=2.6354s games/s=455344.43 rss=147.92MB
+E7 light_ray_p14 run=3 time=2.6097s games/s=459819.91 rss=149.0MB
+E7 light_ray_p14 median=2.6097s std=0.0384s iqr=0.0756s
