@@ -1832,6 +1832,8 @@ name = "lichess-ray"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "ipykernel" },
+    { name = "matplotlib" },
     { name = "pandas" },
     { name = "psutil" },
     { name = "pyarrow" },
@@ -1857,8 +1859,10 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "ipykernel", specifier = ">=7.4.0" },
     { name = "ipykernel", marker = "extra == 'analysis'", specifier = ">=6.29.0" },
     { name = "jupyterlab", marker = "extra == 'analysis'", specifier = ">=4.2.0" },
+    { name = "matplotlib", specifier = ">=3.11.2" },
     { name = "matplotlib", marker = "extra == 'analysis'", specifier = ">=3.9.0" },
     { name = "numpy", marker = "extra == 'analysis'", specifier = ">=1.26.0" },
     { name = "pandas", specifier = ">=2.2.0" },

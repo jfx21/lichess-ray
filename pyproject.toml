@@ -12,6 +12,8 @@ dependencies = [
     "psutil>=6.0.0",
     "pyyaml>=6.0.2",
     "requests>=2.32.0",
+    "ipykernel>=7.4.0",
+    "matplotlib>=3.11.2",
 ]
 
 [project.optional-dependencies]
