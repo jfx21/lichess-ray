@@ -24,6 +24,9 @@ def init_ray_if_needed(workers: int | None, object_store_mb: int | None) -> bool
         kwargs["num_cpus"] = workers
     if object_store_mb is not None:
         kwargs["object_store_memory"] = object_store_mb * 1024 * 1024
+    ray_tmpdir = os.environ.get("RAY_TMPDIR")
+    if ray_tmpdir:
+        kwargs["_temp_dir"] = ray_tmpdir
     ray.init(**kwargs)
     return True
 

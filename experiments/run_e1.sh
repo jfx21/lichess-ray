@@ -2,12 +2,12 @@
 source "$(dirname "$0")/common.sh"
 
 EXP=E1
-DATASET=2016-01
+DATASET="${DATASET:-2016-01}"
 WORKERS="${WORKERS:-12}"
 
-ARGS=(--manifest "$(manifest $DATASET)" --reference "$(reference $DATASET)")
+ARGS=(--manifest "$(manifest "$DATASET")" --reference "$(reference "$DATASET")")
 
-if [[ "$BENCH_ENV" == "native" ]]; then
+if [[ "${RUN_BASELINES:-1}" == "1" && "$BENCH_ENV" != "docker" ]]; then
     bench "$EXP" single           --backend single --workers 1          "${ARGS[@]}"
     bench "$EXP" "mp_w$WORKERS"   --backend mp     --workers "$WORKERS" "${ARGS[@]}"
 fi
