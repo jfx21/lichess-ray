@@ -13,6 +13,7 @@ set -euo pipefail
 module load python/3.11.3-gcccore-12.3.0
 source "${SCRATCH}/venvs/lichess-ray/bin/activate"
 
+export BENCH_ENV="${BENCH_ENV:-slurm}"
 EXPERIMENT="${EXPERIMENT:-E2}"
 DATASET="${DATASET:-2016-01}"
 MODE="${MODE:-light}"
@@ -20,12 +21,14 @@ AGG="${AGG:-partial}"
 RUNS="${RUNS:-3}"
 WARMUP="${WARMUP:-1}"
 DEDICATED_HEAD="${DEDICATED_HEAD:-0}"
+MAX_SHARDS="${MAX_SHARDS:-}"
+NO_PARQUET="${NO_PARQUET:-0}"
 
 DATA_DIR="${DATA_DIR:-${SCRATCH}/lichess_data}"
 MANIFEST="${MANIFEST:-${DATA_DIR}/shards/${DATASET}/manifest.json}"
-OUT_DIR="${OUT_DIR:-${SCRATCH}/lichess_outputs/${SLURM_JOB_ID}}"
+REFERENCE="${REFERENCE:-${DATA_DIR}/reference/${DATASET}/run_1/aggregates.json}"
+OUT_ROOT="${OUT_DIR:-${SCRATCH}/lichess_outputs/${BENCH_ENV}}"
 RAY_TMP_DIR="/tmp/ray_${SLURM_JOB_ID}"
-mkdir -p "${OUT_DIR}" "${RAY_TMP_DIR}" logs
 
 nodes=$(scontrol show hostnames "${SLURM_JOB_NODELIST}")
 readarray -t nodes_array <<< "${nodes}"
@@ -43,7 +46,15 @@ else
 fi
 
 MAX_IN_FLIGHT="${MAX_IN_FLIGHT:-$((expected_cpus * 2))}"
-LABEL="${LABEL:-plgrid_${num_nodes}n_${expected_cpus}c}"
+LABEL="${LABEL:-plgrid_${DATASET}_${num_nodes}n_${expected_cpus}c}"
+RUN_OUT_DIR="${OUT_ROOT}/${EXPERIMENT}/${LABEL}"
+
+if [[ -f "${RUN_OUT_DIR}/summary.csv" ]]; then
+    echo "[skip] ${EXPERIMENT}/${LABEL} (already measured)"
+    exit 0
+fi
+
+mkdir -p "${RUN_OUT_DIR}" "${RAY_TMP_DIR}" logs
 WORKER_PIDS=()
 
 cleanup() {
@@ -52,6 +63,7 @@ cleanup() {
         kill "${WORKER_PIDS[@]}" 2>/dev/null || true
         wait "${WORKER_PIDS[@]}" 2>/dev/null || true
     fi
+    rm -rf "${RAY_TMP_DIR}"
 }
 trap cleanup EXIT
 
@@ -102,15 +114,28 @@ ray.shutdown()
 sys.exit(1)
 PY
 
+EXTRA_ARGS=()
+if [[ -n "${MAX_SHARDS}" ]]; then
+    EXTRA_ARGS+=(--max-shards "${MAX_SHARDS}")
+fi
+if [[ "${NO_PARQUET}" == "1" ]]; then
+    EXTRA_ARGS+=(--no-parquet)
+fi
+if [[ -f "${REFERENCE}" && -z "${MAX_SHARDS}" ]]; then
+    EXTRA_ARGS+=(--reference "${REFERENCE}")
+fi
+
 python -u experiments/run_benchmarks.py \
     --experiment "${EXPERIMENT}" \
     --label "${LABEL}" \
+    --env "${BENCH_ENV}" \
     --backend ray \
     --workers "${expected_cpus}" \
     --max-in-flight "${MAX_IN_FLIGHT}" \
     --mode "${MODE}" \
     --agg "${AGG}" \
     --manifest "${MANIFEST}" \
-    --output-dir "${OUT_DIR}" \
+    --output-dir "${RUN_OUT_DIR}" \
     --runs "${RUNS}" \
-    --warmup "${WARMUP}"
+    --warmup "${WARMUP}" \
+    "${EXTRA_ARGS[@]}"
