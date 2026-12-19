@@ -235,3 +235,4 @@ results/**/parquet/
 results/**/aggregator_checkpoint.pkl*
 
 .DS_Store
+*.tar
