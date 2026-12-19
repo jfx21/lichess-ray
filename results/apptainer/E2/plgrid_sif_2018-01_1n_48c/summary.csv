@@ -1,0 +1,2 @@
+experiment,label,env,backend,workers,mode,agg_strategy,input_mode,runs,total_games,median_sec,std_sec,iqr_sec,median_games_per_sec,median_mb_per_sec,max_driver_rss_mb,all_correct
+E2,plgrid_sif_2018-01_1n_48c,apptainer,ray,48,light,partial,shards,3,17945784,34.8282,0.0439,0.0863,515265.41,1047.83,254.76,True

@@ -1,0 +1,4 @@
+experiment,label,env,backend,workers,mode,agg_strategy,input_mode,run_idx,start_ts,elapsed_sec,total_games,total_bytes,games_per_sec,mb_per_sec,driver_peak_rss_mb,driver_avg_cpu_pct,correct
+E2,plgrid_sif_2018-01_2n_96c,apptainer,ray,96,light,partial,shards,1,1797668439.595,18.4145,17945784,38266647116,974544.8,1981.8,190.8,41.04,True
+E2,plgrid_sif_2018-01_2n_96c,apptainer,ray,96,light,partial,shards,2,1797668458.407,18.2582,17945784,38266647116,982887.01,1998.76,193.46,41.21,True
+E2,plgrid_sif_2018-01_2n_96c,apptainer,ray,96,light,partial,shards,3,1797668477.074,18.1952,17945784,38266647116,986293.53,2005.69,270.23,42.65,True
