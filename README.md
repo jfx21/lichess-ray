@@ -204,7 +204,6 @@ sacct -j <JOB_ID> --format=JobID,NodeList,Elapsed,TotalCPU,MaxRSS,State
 | E5 | Strategia wejścia | shardy na dysku vs strumień z drivera (`ray.put`) |
 | E6 | Strategia agregacji | driver, agregaty częściowe, aktor, redukcja drzewiasta |
 | E7 | Profil obciążenia | parser lekki (`re`) vs pełny (`python-chess`) |
-| E8 | Pamięć i odporność na awarie | ograniczony object store (spilling), `podman kill` / `docker kill` workera |
 
 ## Metryki i metodyka
 
