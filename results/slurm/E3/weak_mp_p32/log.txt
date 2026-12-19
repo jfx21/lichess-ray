@@ -1,0 +1,4 @@
+E3 weak_mp_p32 run=1 time=15.5796s games/s=410793.7 rss=84.53MB
+E3 weak_mp_p32 run=2 time=15.7492s games/s=406369.4 rss=84.31MB
+E3 weak_mp_p32 run=3 time=15.236s games/s=420057.18 rss=85.18MB
+E3 weak_mp_p32 median=15.5796s std=0.2615s iqr=0.5132s

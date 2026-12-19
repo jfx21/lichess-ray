@@ -1,0 +1,2 @@
+experiment,label,env,backend,workers,mode,agg_strategy,input_mode,runs,total_games,median_sec,std_sec,iqr_sec,median_games_per_sec,median_mb_per_sec,max_driver_rss_mb,all_correct
+E5,stream_p04,slurm,ray,4,light,partial,stream,3,4770357,82.9303,0.142,0.2609,57522.47,52.47,391.46,True

@@ -1,0 +1,4 @@
+E3 weak_mp_p02 run=1 time=13.8575s games/s=28865.2 rss=103.0MB
+E3 weak_mp_p02 run=2 time=13.8688s games/s=28841.64 rss=103.54MB
+E3 weak_mp_p02 run=3 time=13.9939s games/s=28583.9 rss=103.56MB
+E3 weak_mp_p02 median=13.8688s std=0.0757s iqr=0.1364s

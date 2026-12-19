@@ -1,0 +1,2 @@
+experiment,label,env,backend,workers,mode,agg_strategy,input_mode,runs,total_games,median_sec,std_sec,iqr_sec,median_games_per_sec,median_mb_per_sec,max_driver_rss_mb,all_correct
+E2,plgrid_2018-01_2n_96c,slurm,ray,96,light,partial,shards,3,17945784,19.9008,0.0733,0.1433,901762.74,1833.79,202.36,True

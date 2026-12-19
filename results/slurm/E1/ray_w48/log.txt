@@ -1,0 +1,5 @@
+2026-12-18 19:38:41,168	INFO worker.py:1812 -- Started a local Ray instance. View the dashboard at [1m[32mhttp://127.0.0.1:8265 [39m[22m
+E1 ray_w48 run=1 time=8.1435s games/s=585786.99 rss=163.61MB
+E1 ray_w48 run=2 time=8.0075s games/s=595734.4 rss=164.57MB
+E1 ray_w48 run=3 time=7.9208s games/s=602254.39 rss=179.71MB
+E1 ray_w48 median=8.0075s std=0.1123s iqr=0.2227s

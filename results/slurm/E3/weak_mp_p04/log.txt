@@ -1,0 +1,4 @@
+E3 weak_mp_p04 run=1 time=13.9348s games/s=57410.27 rss=103.19MB
+E3 weak_mp_p04 run=2 time=14.0063s games/s=57116.95 rss=103.86MB
+E3 weak_mp_p04 run=3 time=13.9493s games/s=57350.49 rss=104.07MB
+E3 weak_mp_p04 median=13.9493s std=0.0378s iqr=0.0715s

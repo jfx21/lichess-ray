@@ -1,0 +1,4 @@
+experiment,label,env,backend,workers,mode,agg_strategy,input_mode,run_idx,start_ts,elapsed_sec,total_games,total_bytes,games_per_sec,mb_per_sec,driver_peak_rss_mb,driver_avg_cpu_pct,correct
+E5,stream_p32,slurm,ray,32,light,partial,stream,1,1797618540.354,46.5486,4770357,4562529547,102481.28,93.48,451.55,130.06,True
+E5,stream_p32,slurm,ray,32,light,partial,stream,2,1797618587.072,46.5165,4770357,4562529547,102551.88,93.54,452.54,100.0,True
+E5,stream_p32,slurm,ray,32,light,partial,stream,3,1797618633.744,46.5473,4770357,4562529547,102484.01,93.48,452.73,97.66,True

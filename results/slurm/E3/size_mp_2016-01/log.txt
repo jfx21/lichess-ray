@@ -1,0 +1,4 @@
+E3 size_mp_2016-01 run=1 time=8.3687s games/s=570022.79 rss=97.92MB
+E3 size_mp_2016-01 run=2 time=8.6795s games/s=549612.25 rss=98.69MB
+E3 size_mp_2016-01 run=3 time=8.9427s games/s=533438.76 rss=93.93MB
+E3 size_mp_2016-01 median=8.6795s std=0.2873s iqr=0.574s

@@ -1,0 +1,4 @@
+E2 mp_p48 run=1 time=8.4885s games/s=561979.98 rss=96.64MB
+E2 mp_p48 run=2 time=8.5462s games/s=558186.11 rss=95.63MB
+E2 mp_p48 run=3 time=8.7189s games/s=547125.58 rss=86.75MB
+E2 mp_p48 median=8.5462s std=0.1199s iqr=0.2304s

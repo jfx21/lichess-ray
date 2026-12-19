@@ -1,0 +1,4 @@
+E2 mp_p16 run=1 time=21.8068s games/s=218755.72 rss=91.08MB
+E2 mp_p16 run=2 time=21.8734s games/s=218089.8 rss=91.61MB
+E2 mp_p16 run=3 time=21.8738s games/s=218085.62 rss=90.15MB
+E2 mp_p16 median=21.8734s std=0.0386s iqr=0.067s

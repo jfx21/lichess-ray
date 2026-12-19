@@ -1,0 +1,4 @@
+E3 weak_mp_p16 run=1 time=14.2481s games/s=224591.45 rss=96.03MB
+E3 weak_mp_p16 run=2 time=14.2655s games/s=224316.92 rss=96.67MB
+E3 weak_mp_p16 run=3 time=14.2307s games/s=224865.71 rss=96.69MB
+E3 weak_mp_p16 median=14.2481s std=0.0174s iqr=0.0348s

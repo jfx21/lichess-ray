@@ -1,0 +1,5 @@
+2026-12-18 19:15:43,011	INFO worker.py:1812 -- Started a local Ray instance. View the dashboard at [1m[32mhttp://127.0.0.1:8265 [39m[22m
+E6 driver_2015-01 run=1 time=5.3084s games/s=282050.78 rss=318.17MB
+E6 driver_2015-01 run=2 time=5.3714s games/s=278743.79 rss=321.34MB
+E6 driver_2015-01 run=3 time=5.2196s games/s=286846.81 rss=323.39MB
+E6 driver_2015-01 median=5.3084s std=0.0763s iqr=0.1518s

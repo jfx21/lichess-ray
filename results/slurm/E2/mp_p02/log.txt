@@ -1,0 +1,4 @@
+E2 mp_p02 run=1 time=166.9529s games/s=28573.07 rss=96.23MB
+E2 mp_p02 run=2 time=166.8582s games/s=28589.28 rss=95.69MB
+E2 mp_p02 run=3 time=167.2132s games/s=28528.59 rss=88.82MB
+E2 mp_p02 median=166.9529s std=0.1838s iqr=0.355s

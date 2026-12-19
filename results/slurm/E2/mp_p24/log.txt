@@ -1,0 +1,4 @@
+E2 mp_p24 run=1 time=14.8116s games/s=322070.04 rss=95.06MB
+E2 mp_p24 run=2 time=14.935s games/s=319407.23 rss=84.9MB
+E2 mp_p24 run=3 time=14.8615s games/s=320987.51 rss=83.62MB
+E2 mp_p24 median=14.8615s std=0.0621s iqr=0.1234s

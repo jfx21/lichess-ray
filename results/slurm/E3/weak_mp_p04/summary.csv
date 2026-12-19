@@ -1,0 +1,2 @@
+experiment,label,env,backend,workers,mode,agg_strategy,input_mode,runs,total_games,median_sec,std_sec,iqr_sec,median_games_per_sec,median_mb_per_sec,max_driver_rss_mb
+E3,weak_mp_p04,slurm,mp,4,light,partial,shards,3,800000,13.9493,0.0378,0.0715,57350.49,50.97,104.07

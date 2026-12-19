@@ -1,0 +1,4 @@
+E2 mp_p04 run=1 time=84.0132s games/s=56781.05 rss=99.32MB
+E2 mp_p04 run=2 time=84.3264s games/s=56570.14 rss=89.32MB
+E2 mp_p04 run=3 time=84.0423s games/s=56761.39 rss=89.46MB
+E2 mp_p04 median=84.0423s std=0.173s iqr=0.3132s

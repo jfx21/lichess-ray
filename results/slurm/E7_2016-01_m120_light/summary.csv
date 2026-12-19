@@ -1,0 +1,2 @@
+experiment,label,env,backend,workers,mode,agg_strategy,input_mode,runs,total_games,median_sec,std_sec,iqr_sec,median_games_per_sec,median_mb_per_sec,max_driver_rss_mb
+REF,E7_2016-01_m120_light,slurm,single,1,light,partial,shards,1,1200000,86.4688,0.0,0.0,13877.84,12.73,198.46

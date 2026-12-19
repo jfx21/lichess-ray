@@ -1,0 +1,4 @@
+E1 mp_w48 run=1 time=8.5064s games/s=560796.75 rss=97.35MB
+E1 mp_w48 run=2 time=8.7236s games/s=546831.34 rss=98.03MB
+E1 mp_w48 run=3 time=8.7015s games/s=548219.95 rss=94.34MB
+E1 mp_w48 median=8.7015s std=0.1195s iqr=0.2172s

@@ -1,0 +1,4 @@
+E2 mp_p32 run=1 time=11.3819s games/s=419115.98 rss=94.75MB
+E2 mp_p32 run=2 time=11.4265s games/s=417483.39 rss=88.71MB
+E2 mp_p32 run=3 time=11.6442s games/s=409677.38 rss=87.63MB
+E2 mp_p32 median=11.4265s std=0.1403s iqr=0.2623s

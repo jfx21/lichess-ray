@@ -1,0 +1,4 @@
+E3 weak_mp_p48 run=1 time=16.3647s games/s=586627.34 rss=85.2MB
+E3 weak_mp_p48 run=2 time=16.6093s games/s=577990.14 rss=86.18MB
+E3 weak_mp_p48 run=3 time=16.7548s games/s=572970.43 rss=86.21MB
+E3 weak_mp_p48 median=16.6093s std=0.1971s iqr=0.3901s
