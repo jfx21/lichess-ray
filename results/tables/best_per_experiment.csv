@@ -1,0 +1,17 @@
+env,experiment,label,backend,nodes,workers,median_sec,median_games_per_sec,median_mb_per_sec
+native,E1,ray_w12_noparquet,ray,1,12,9.8742,483111.55,440.66
+native,E2,ray_p14,ray,1,14,9.4093,506982.66,462.43
+native,E3,size_ray_2013-01,ray,1,12,0.2519,481623.91,351.34
+native,E4,ray_g001000,ray,1,12,3.386,442183.65,423.68
+native,E5,shards_p12,ray,1,12,10.2443,465660.81,424.74
+native,E6,partial_2015-01,ray,1,12,3.2798,456498.59,437.4
+native,E7,light_ray_p14,ray,1,14,2.6097,459819.91,421.83
+native,REF,E7_2016-01_m120_light,single,1,1,26.7944,44785.53,41.09
+slurm,E1,ray_w48_noparquet,ray,1,48,7.8534,607422.47,554.05
+slurm,E2,smoke_2n,ray,1,96,2.332,52029.38,37.96
+slurm,E3,size_ray_2013-01,ray,1,48,0.6819,177928.64,129.8
+slurm,E4,ray_g001000,ray,1,48,2.6499,565007.87,541.37
+slurm,E5,shards_p48,ray,1,48,8.0836,590129.92,538.27
+slurm,E6,partial_2015-01,ray,1,48,2.9616,505557.41,484.4
+slurm,E7,light_ray_p48,ray,1,48,2.2424,535151.94,490.94
+slurm,REF,E7_2016-01_m120_light,single,1,1,86.4688,13877.84,12.73
