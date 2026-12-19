@@ -1,0 +1,2 @@
+experiment,label,env,backend,workers,mode,agg_strategy,input_mode,run_idx,start_ts,elapsed_sec,total_games,total_bytes,games_per_sec,mb_per_sec,driver_peak_rss_mb,driver_avg_cpu_pct
+REF,ref_2016-01,slurm,mp,16,light,partial,shards,1,1797617547.685,24.3024,4770357,4562529547,196291.45,179.04,102.12,7.77

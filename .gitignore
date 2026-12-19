@@ -223,7 +223,9 @@ __marimo__/
 .streamlit/secrets.toml
 
 .idea/
-data/
+data/raw
+data/outputs
+data/shards
 logs_local/
 
 # Wyniki pomiarów: do repo trafiają tylko CSV i logi
